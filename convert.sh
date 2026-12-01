@@ -102,12 +102,12 @@ for d in */; do
 EOF
 
   echo "⬇️ Downloading completed m4b..."
-  scp -o StrictHostKeyChecking=no root@$DROPLET_IP:"/root/${FOLDER}/clean_output.m4b" "${AUTHOR} - ${TITLE}.m4b"
+  scp -o StrictHostKeyChecking=no root@$DROPLET_IP:"/root/${FOLDER}/clean_output.m4b" "${TITLE} - ${AUTHOR}.m4b"
   
   # Check if SCP succeeded and the file exists locally
-  if [ $? -eq 0 ] && [ -f "${AUTHOR} - ${TITLE}.m4b" ]; then
+  if [ $? -eq 0 ] && [ -f "${TITLE} - ${AUTHOR}.m4b" ]; then
     ((SUCCESSFUL_DOWNLOADS++))
-    echo "✅ Finished: ${AUTHOR} - ${TITLE}.m4b"
+    echo "✅ Finished: ${TITLE} - ${AUTHOR}.m4b"
   else
     echo "❌ Failed to download m4b for: $FOLDER"
     FAILED_FOLDERS+=("$FOLDER")
